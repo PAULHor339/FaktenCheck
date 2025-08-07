@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaktenCheck - Nachrichten aus aller Welt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: -5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .breaking-news {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .breaking-news h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breaking-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .news-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-category {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .regions {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .regions h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .region-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .region-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ff4757;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">FaktenCheck</div>
+                    <div class="tagline">Vertrauenswürdige Nachrichten aus aller Welt</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Startseite</a></li>
+                        <li><a href="#world">Welt</a></li>
+                        <li><a href="#politics">Politik</a></li>
+                        <li><a href="#economy">Wirtschaft</a></li>
+                        <li><a href="#tech">Technologie</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                LIVE
+            </div>
+            <h1>Aktuelle Nachrichten</h1>
+            <p>Bleiben Sie informiert mit verifizierten Nachrichten aus aller Welt</p>
+        </section>
+
+        <section class="breaking-news">
+            <h2>
+                <span class="breaking-badge">EILMELDUNG</span>
+                Aktuelle Entwicklungen
+            </h2>
+            <p>Wichtige Ereignisse werden hier in Echtzeit aktualisiert. Unsere Redaktion arbeitet rund um die Uhr, um Sie über die wichtigsten Entwicklungen zu informieren.</p>
+        </section>
+
+        <section class="news-grid">
+            <article class="news-card">
+                <span class="news-category">INTERNATIONAL</span>
+                <h3>Klimagipfel in Dubai: Neue Beschlüsse für nachhaltigen Wandel</h3>
+                <p>Internationale Delegationen haben sich auf wegweisende Maßnahmen zur Bekämpfung des Klimawandels geeinigt. Die Beschlüsse könnten die globale Energiewende beschleunigen.</p>
+                <div class="news-meta">
+                    <span>vor 2 Stunden</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <span class="news-category">TECHNOLOGIE</span>
+                <h3>Durchbruch in der Quantencomputer-Forschung</h3>
+                <p>Wissenschaftler haben einen wichtigen Meilenstein in der Entwicklung praktisch nutzbarer Quantencomputer erreicht. Die Innovation könnte verschiedene Branchen revolutionieren.</p>
+                <div class="news-meta">
+                    <span>vor 4 Stunden</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <span class="news-category">WIRTSCHAFT</span>
+                <h3>Europäische Märkte zeigen positive Entwicklung</h3>
+                <p>Die Börsen in Europa verzeichnen einen positiven Trend. Experten sehen Anzeichen für eine stabile wirtschaftliche Erholung in den kommenden Monaten.</p>
+                <div class="news-meta">
+                    <span>vor 6 Stunden</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <span class="news-category">WISSENSCHAFT</span>
+                <h3>Neue Erkenntnisse über das Universum</h3>
+                <p>Astronomen haben mit modernen Teleskopen erstaunliche Entdeckungen gemacht, die unser Verständnis des Kosmos erweitern könnten.</p>
+                <div class="news-meta">
+                    <span>vor 8 Stunden</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <span class="news-category">GESUNDHEIT</span>
+                <h3>Fortschritte in der medizinischen Forschung</h3>
+                <p>Medizinische Forscher berichten über vielversprechende Entwicklungen bei der Behandlung verschiedener Krankheiten.</p>
+                <div class="news-meta">
+                    <span>vor 12 Stunden</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <span class="news-category">SPORT</span>
+                <h3>Internationale Sportereignisse im Fokus</h3>
+                <p>Spannende Entwicklungen in der Welt des Sports sorgen für Aufmerksamkeit bei Fans weltweit.</p>
+                <div class="news-meta">
+                    <span>vor 1 Tag</span>
+                    <a href="#" class="read-more">Weiterlesen →</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="regions">
+            <h2>Nachrichten nach Regionen</h2>
+            <div class="region-grid">
+                <div class="region-card">
+                    <h3>🇪🇺 Europa</h3>
+                    <p>Aktuelle Meldungen aus der EU</p>
+                </div>
+                <div class="region-card">
+                    <h3>🇺🇸 Amerika</h3>
+                    <p>News aus Nord- und Südamerika</p>
+                </div>
+                <div class="region-card">
+                    <h3>🌏 Asien-Pazifik</h3>
+                    <p>Berichte aus Asien und Ozeanien</p>
+                </div>
+                <div class="region-card">
+                    <h3>🌍 Afrika</h3>
+                    <p>Nachrichten vom afrikanischen Kontinent</p>
+                </div>
+                <div class="region-card">
+                    <h3>🌎 Naher Osten</h3>
+                    <p>Entwicklungen im Nahen Osten</p>
+                </div>
+                <div class="region-card">
+                    <h3>🌐 Global</h3>
+                    <p>Weltweite Ereignisse und Trends</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FaktenCheck. Alle Rechte vorbehalten. | Vertrauenswürdiger Journalismus für eine informierte Gesellschaft</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulate real-time updates
+        function updateTimestamps() {
+            const timestamps = document.querySelectorAll('.news-meta span');
+            timestamps.forEach(timestamp => {
+                if (timestamp.textContent.includes('vor')) {
+                    // Add subtle animation to show content is live
+                    timestamp.style.opacity = '0.7';
+                    setTimeout(() => {
+                        timestamp.style.opacity = '1';
+                    }, 500);
+                }
+            });
+        }
+
+        // Update every 30 seconds
+        setInterval(updateTimestamps, 30000);
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('href');
+                if (target.startsWith('#')) {
+                    document.querySelector(target)?.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add click handlers for region cards
+        document.querySelectorAll('.region-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const region = card.querySelector('h3').textContent;
+                alert(`Nachrichten für ${region} werden geladen...`);
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Dynamic greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const heroP = document.querySelector('.hero p');
+            if (heroP) {
+                if (hour < 12) {
+                    heroP.textContent = "Guten Morgen! Bleiben Sie informiert mit verifizierten Nachrichten aus aller Welt";
+                } else if (hour < 18) {
+                    heroP.textContent = "Guten Tag! Bleiben Sie informiert mit verifizierten Nachrichten aus aller Welt";
+                } else {
+                    heroP.textContent = "Guten Abend! Bleiben Sie informiert mit verifizierten Nachrichten aus aller Welt";
+                }
+            }
+        }
+
+        updateGreeting();
+    </script>
+</body>
+</html>
